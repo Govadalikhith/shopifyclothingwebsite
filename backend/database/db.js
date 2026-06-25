@@ -41,6 +41,7 @@ db.exec(`
     user_id INTEGER,
     total_price REAL NOT NULL,
     status TEXT DEFAULT 'pending',
+    shipping_address TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id)
   );
@@ -55,5 +56,11 @@ db.exec(`
     FOREIGN KEY (product_id) REFERENCES products(id)
   );
 `);
+
+try {
+  db.exec("ALTER TABLE orders ADD COLUMN shipping_address TEXT;");
+} catch (e) {
+  // Column likely already exists
+}
 
 module.exports = db;

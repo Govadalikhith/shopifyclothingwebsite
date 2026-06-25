@@ -51,14 +51,8 @@ const Cart = () => {
     }
   };
 
-  const handleCheckout = async () => {
-    try {
-      await api.post('/orders');
-      alert('Order placed successfully. Your artifact will be dispatched shortly.');
-      navigate('/');
-    } catch (error) {
-      alert('Checkout failed');
-    }
+  const handleCheckout = () => {
+    navigate('/checkout', { state: { discountCode: appliedDiscountCode, finalTotal } });
   };
 
   const handleApplyDiscount = () => {

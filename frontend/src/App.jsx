@@ -13,6 +13,7 @@ import CategoryPage from './pages/CategoryPage';
 import SearchPage from './pages/SearchPage';
 import StudioPage from './pages/StudioPage';
 import SustainabilityPage from './pages/SustainabilityPage';
+import Checkout from './pages/Checkout';
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
               <Route path="/studio" element={<StudioPage />} />
               <Route path="/sustainability" element={<SustainabilityPage />} />
               <Route path="/cart" element={<Cart />} />
+              <Route path="/checkout" element={<Checkout />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
             </Routes>

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ShoppingBag, User, Search, LogOut, Menu, X, ChevronDown } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import api from '../api';
 
 const Navbar = () => {
   const { user, logout } = useAuth();

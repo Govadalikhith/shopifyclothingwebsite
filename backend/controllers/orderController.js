@@ -2,6 +2,7 @@ const db = require('../database/db');
 
 exports.createOrder = (req, res) => {
   const userId = req.user.id;
+  const { shipping_address } = req.body;
   
   try {
     // Get cart items
@@ -20,7 +21,7 @@ exports.createOrder = (req, res) => {
 
     // Start transaction
     const createOrderTx = db.transaction(() => {
-      const info = db.prepare('INSERT INTO orders (user_id, total_price) VALUES (?, ?)').run(userId, totalPrice);
+      const info = db.prepare('INSERT INTO orders (user_id, total_price, shipping_address) VALUES (?, ?, ?)').run(userId, totalPrice, JSON.stringify(shipping_address));
       const orderId = info.lastInsertRowid;
 
       const insertItem = db.prepare('INSERT INTO order_items (order_id, product_id, quantity, price) VALUES (?, ?, ?, ?)');
